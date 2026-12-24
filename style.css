@@ -126,6 +126,9 @@ section[data-tone="paper"],section[data-tone="accent"],section.cta{padding-block
    section, and it is the same however many breaks were typed */
 .para{display:block}
 .para+.para{margin-top:var(--gap-prose)}
+/* a word with no spaces, a pasted link or a long hashtag, breaks rather than pushing the page wider
+   than the phone. Ordinary words are untouched: break-word only acts on a word that cannot fit. */
+.wrap p,.wrap li,.wrap h1,.wrap h2,.wrap h3,.wrap td,.wrap th,.wrap figcaption,.para,.action__reason,.acts__cap{overflow-wrap:break-word}
 .section-intro{margin-top:var(--gap-para);color:var(--ink);max-width:52ch}
 /* the first thing after the heading block gets real room, from one value, so every
    section breathes the same way instead of each one carrying its own number */
@@ -943,6 +946,11 @@ img{border-radius:6px}
 .ig-card__frame blockquote.instagram-media{width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
 .ig-card__frame iframe.instagram-media{display:block;width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;border:0!important}
 .ig-card__frame a{display:block;padding:1rem 1.1rem;font-size:var(--step--1);color:var(--accent)}
+.ig-card__gone{display:none;margin:.6rem 0 0;font-family:var(--sans);font-size:var(--step--1);color:var(--muted)}
+.ig-card.is-gone .ig-card__frame{display:none}
+.ig-card.is-gone{padding:.9rem 0;border-top:1px solid var(--rule)}
+.ig-card.is-gone .ig-card__gone{display:block}
+.ig-card__frame iframe{max-width:100%}
 .ig-card__link{align-self:flex-start;font-family:var(--sans);font-size:var(--step--1);line-height:1.4;color:var(--muted)}
 .ig-card__link:hover,.ig-card__link:focus-visible{color:var(--ink)}
 .ig__more{display:flex;justify-content:center;margin-top:clamp(1.6rem,3vw,2.2rem)}

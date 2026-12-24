@@ -8,6 +8,29 @@
     var doc = document.documentElement;
     doc.classList.remove('no-js');
 
+    /* a browser without declarative shadow DOM leaves a code block's template inert, so the block's
+       own HTML is moved into the element instead: the content shows, with its style applied to the
+       page. Browsers that support it keep the sealed version and never reach this */
+    Array.prototype.forEach.call(document.querySelectorAll('.code-seal'), function (seal) {
+      if (seal.shadowRoot || !seal.querySelector('template')) return;
+      var tpl = seal.querySelector('template');
+      seal.innerHTML = tpl.innerHTML;
+    });
+
+    /* an Instagram post that has been deleted or made private never fills its frame: Instagram leaves
+       an iframe in it with no height at all. After a few seconds a card like that says the post is gone
+       instead of holding a tall blank box, and keeps its View on Instagram link */
+    var igCards = document.querySelectorAll('.ig-card');
+    if (igCards.length) {
+      setTimeout(function () {
+        Array.prototype.forEach.call(igCards, function (card) {
+          var emb = card.querySelector('.ig-card__frame iframe');
+          var h = emb ? emb.getBoundingClientRect().height : 0;
+          if (h < 40) card.classList.add('is-gone');
+        });
+      }, 4000);
+    }
+
     /* photo slider: one photo is just a photo; two or more get arrows, dots, keys and swipe */
     Array.prototype.forEach.call(document.querySelectorAll('[data-slider]'), function (sl) {
       var slides = Array.prototype.slice.call(sl.querySelectorAll('.slider__slide'));
