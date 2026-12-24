@@ -22,6 +22,7 @@
   --head-gap:clamp(1.9rem,3.4vw,2.7rem);
   --gap-sub:clamp(.9rem,1.7vw,1.15rem);      /* heading to a small line: 18 desktop, 14 phone */
   --gap-para:clamp(1.125rem,2.2vw,1.5rem);  /* heading straight into a paragraph: 24 desktop, 18 phone */
+  --gap-prose:clamp(.95rem,1.75vw,1.25rem);  /* one paragraph to the next: 20 desktop, 15 phone */
   --section-space:var(--space-large);
   --step--1:clamp(.78rem,.9vw,.84rem);
   --step-0:clamp(1rem,1.15vw,1.0625rem);
@@ -120,6 +121,11 @@ section[data-space="large"]{--section-space:var(--space-large)}
 /* a section that paints its own band reads cramped at plain rhythm, so the edge buys it extra room top and bottom */
 section[data-tone="paper"],section[data-tone="accent"],section.cta{padding-block:calc(var(--section-space) + var(--space-bg-extra))}
 .section-title{font-size:var(--step-3);max-width:24ch}
+/* a paragraph inside one prose field: the pieces of a field with breaks in it are blocks, and the
+   gap between them is smaller than the space under a heading, so a paragraph never reads as a new
+   section, and it is the same however many breaks were typed */
+.para{display:block}
+.para+.para{margin-top:var(--gap-prose)}
 .section-intro{margin-top:var(--gap-para);color:var(--ink);max-width:52ch}
 /* the first thing after the heading block gets real room, from one value, so every
    section breathes the same way instead of each one carrying its own number */
