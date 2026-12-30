@@ -195,6 +195,52 @@
       "anchor": "dp"
     },
     {
+      "type": "cta",
+      "tone": "ink",
+      "radius": "0",
+      "heading": "Create for Kaziranga",
+      "text": "If you are posting in support of the movement, use the hashtag #SaveKaziranga and send a collaboration request to: @savekaziranga on Instagram",
+      "buttonLabel": "@SaveKaziranga",
+      "buttonUrl": "https://instagram.com/savekaziranga",
+      "buttonIcon": "instagram"
+    },
+    {
+      "type": "instagram",
+      "tone": "ink",
+      "radius": "0",
+      "heading": "From the campaign",
+      "intro": "",
+      "items": [
+        {
+          "url": "https://www.instagram.com/thereisnoearthb/p/DdBonAJjL_7/"
+        },
+        {
+          "url": "https://www.instagram.com/thereisnoearthb/p/DdPDkt-jziL/"
+        },
+        {
+          "url": "https://www.instagram.com/savekaziranga/p/Df9qrsvlLF8/"
+        }
+      ]
+    },
+    {
+      "type": "share",
+      "tone": "ink",
+      "radius": "0",
+      "space": "large",
+      "heading": "Share the movement",
+      "intro": "Kaziranga belongs to all of us. Its future matters. Its wildlife matters. Its forests matter. And the people who have lived alongside it matter. Don&#39;t stay silent. Sign. Speak. Share. #SaveKaziranga",
+      "caption": "Kaziranga needs your voice. Stand with the #SaveKaziranga movement.",
+      "channels": {
+        "whatsapp": "yes",
+        "x": "yes",
+        "facebook": "yes",
+        "linkedin": "yes",
+        "telegram": "yes",
+        "copy": "yes"
+      },
+      "anchor": "share"
+    },
+    {
       "type": "sources",
       "tone": "ink",
       "radius": "0",
@@ -313,52 +359,6 @@
       "anchor": "sources",
       "style": "table",
       "intro": "Don't just take our word for it. Here are news reports covering the developments around Kaziranga."
-    },
-    {
-      "type": "cta",
-      "tone": "ink",
-      "radius": "0",
-      "heading": "Create for Kaziranga",
-      "text": "If you are posting in support of the movement, use the hashtag #SaveKaziranga and send a collaboration request to: @savekaziranga on Instagram",
-      "buttonLabel": "@SaveKaziranga",
-      "buttonUrl": "https://instagram.com/savekaziranga",
-      "buttonIcon": "instagram"
-    },
-    {
-      "type": "instagram",
-      "tone": "ink",
-      "radius": "0",
-      "heading": "From the campaign",
-      "intro": "",
-      "items": [
-        {
-          "url": "https://www.instagram.com/thereisnoearthb/p/DdBonAJjL_7/"
-        },
-        {
-          "url": "https://www.instagram.com/thereisnoearthb/p/DdPDkt-jziL/"
-        },
-        {
-          "url": "https://www.instagram.com/savekaziranga/p/Df9qrsvlLF8/"
-        }
-      ]
-    },
-    {
-      "type": "share",
-      "tone": "ink",
-      "radius": "0",
-      "space": "large",
-      "heading": "Share the movement",
-      "intro": "Kaziranga belongs to all of us. Its future matters. Its wildlife matters. Its forests matter. And the people who have lived alongside it matter. Don&#39;t stay silent. Sign. Speak. Share. #SaveKaziranga",
-      "caption": "Kaziranga needs your voice. Stand with the #SaveKaziranga movement.",
-      "channels": {
-        "whatsapp": "yes",
-        "x": "yes",
-        "facebook": "yes",
-        "linkedin": "yes",
-        "telegram": "yes",
-        "copy": "yes"
-      },
-      "anchor": "share"
     }
   ],
   "localeMeta": {

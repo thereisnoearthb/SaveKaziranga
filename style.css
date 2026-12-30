@@ -24,9 +24,9 @@
   --gap-para:clamp(1.125rem,2.2vw,1.5rem);  /* heading straight into a paragraph: 24 desktop, 18 phone */
   --gap-prose:clamp(.95rem,1.75vw,1.25rem);  /* one paragraph to the next: 20 desktop, 15 phone */
   --section-space:var(--space-large);
-  --step--1:clamp(.78rem,.9vw,.84rem);
-  --step-0:clamp(1rem,1.15vw,1.0625rem);
-  --step-1:clamp(1.1rem,1.35vw,1.22rem);
+  --step--1:clamp(.86rem,.97vw,.9rem);
+  --step-0:clamp(1.0625rem,1.2vw,1.125rem);
+  --step-1:clamp(1.16rem,1.42vw,1.29rem);
   --step-2:clamp(1.3rem,1.9vw,1.5rem);
   --step-3:clamp(1.6rem,2.8vw,2rem);
   --step-4:clamp(2rem,4.2vw,2.8rem);
@@ -47,6 +47,12 @@ p{margin:0}
 .skip:focus{left:0}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 
+/* a picture or a video behind a whole section, with a darkness over it so the words stay readable.
+   The layer sits behind the section's own content and never takes a click. */
+.sec-bg{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#000;pointer-events:none}
+.sec-bg img,.sec-bg video{position:absolute;top:50%;left:50%;width:100%;height:100%;object-fit:cover;transform:translate(-50%,-50%)}
+.sec-bg iframe{position:absolute;top:50%;left:50%;width:100%;height:100%;border:0;transform:translate(-50%,-50%) scale(1.7)}
+.sec-bg__shade{position:absolute;inset:0;background:#000;opacity:var(--bg-shade,.6)}
 .site-head{border-bottom:1px solid var(--rule)}
 .site-head .wrap{padding-block:1.15rem;display:flex;align-items:baseline;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .site-head__name{font-family:var(--serif);font-size:var(--step-0);letter-spacing:.01em}
@@ -170,7 +176,7 @@ section[data-tone="paper"],section[data-tone="accent"],section.cta{padding-block
 }
 /* the same numbers as a row of cells, or as a stack */
 .figures--row .figures__cells{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--rule);border:1px solid var(--rule)}
-.figures--row .figures__cell{background:var(--paper);padding:1.1rem 1rem;display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.figures--row .figures__cell{background:var(--paper);padding:1.1rem 1rem;display:flex;flex-direction:column;gap:.4rem;min-width:0;align-items:center;text-align:center}
 .figures--row .figures__value{font-family:var(--serif);font-size:var(--step-3);line-height:1;color:var(--accent);letter-spacing:-.02em;overflow-wrap:anywhere}
 .figures--row .figures__label{font-size:var(--step--1);line-height:1.5;color:var(--muted);overflow-wrap:anywhere}
 .figures--stack .figures__stack{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -333,6 +339,21 @@ img{border-radius:var(--radius,0)}
 .vcard--wide{grid-column:span 1}
 .vcard__hit{display:flex;flex-direction:column;height:100%;color:inherit;text-decoration:none}
 .vcard__thumb{position:relative;display:block;overflow:hidden;background:var(--paper-2);border-radius:var(--radius,0)}
+/* a video slide in the opening keeps the opening's own shape, not a card's */
+.hero__media--video{display:block;line-height:0}
+.hero__media--video .vcard__hit{position:relative;display:block}
+.hero__media .vcard__thumb{aspect-ratio:4/5;border-radius:var(--radius,0);background:#1a1a1a}
+/* a stage's video takes the picture's place at the stage's own shape: the box is the picture's box,
+   and the play button fills it */
+.stage-video{display:block;position:relative;width:100%;height:auto;aspect-ratio:8/5;overflow:hidden;border-radius:.35rem;background:#1a1a1a;line-height:0}
+.stage-video .vcard__hit{position:absolute;inset:0;display:block;line-height:0}
+.stage-video .vcard__thumb{position:absolute;inset:0;display:block;aspect-ratio:auto;border-radius:0;background:#1a1a1a}
+.stage-video .vcard__thumb img{display:block;width:100%;height:100%;object-fit:cover}
+.stages__media .stage-video{aspect-ratio:1/1}
+.stages--cards .stage-video{width:100%;height:auto;aspect-ratio:5/4;flex:0 0 auto}
+.stages--row .stage-video{width:100%;height:auto;aspect-ratio:8/5}
+.hero__media .vcard__thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero__media .vcard__play{width:3.2rem;height:3.2rem}
 .vcard--wide .vcard__thumb{aspect-ratio:16/9}
 .vcard--tall .vcard__thumb{aspect-ratio:9/16}
 .vcard__thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -356,6 +377,8 @@ a.vcard__hit.is-playing{cursor:default}
 .video--wide .video__thumb{aspect-ratio:16/9;width:100%}
 .video--tall .video__thumb{aspect-ratio:9/16;width:min(19rem,80%)}
 .video__poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.empty-slot{margin-top:clamp(1.2rem,2.4vw,1.8rem);padding:clamp(1.6rem,3vw,2.4rem);border:1px dashed var(--rule);border-radius:.55rem;color:var(--muted);font-size:var(--step--1);text-align:center}
+.vcard--blank{outline:1px dashed var(--rule);outline-offset:-1px;min-height:9rem}
 .video--empty .video__slot{margin-top:clamp(1.2rem,2.4vw,1.8rem);padding:clamp(1.6rem,3vw,2.4rem);border:1px dashed var(--rule);border-radius:.55rem;color:var(--muted);font-size:var(--step--1);text-align:center}
 @media (max-width:819px){
   .video--tall .video__thumb{width:min(17rem,84%)}
@@ -663,11 +686,36 @@ html:not(.no-js) .stages--cards .wrap{display:block}
 .share__btn:hover,.share__btn:focus-visible{color:var(--ink)}
 span.btn{cursor:default}
 
+/* a section that folds on the page: its own heading is the button a reader presses, and the
+   caret says it opens. Nothing under it changes; nothing is drawn while it is closed. */
+details.fold>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem;position:relative;padding-right:calc(1.45em + .9rem);font-family:var(--serif);font-size:var(--step-3)}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::marker{content:""}
+/* the chevron and the soft square behind it are one box, so the two can never drift apart: the
+   square is the box, and the chevron is a mask centred inside it on both axes. The last half pixel
+   is optical: a chevron pointing down sits a hair low in its own outline, so the mask is lifted by
+   that much and the turned-over state, which flips it, comes out level too. */
+details.fold>summary::after{content:none}
+/* the square is out of the flow and centred on the heading's own box, so a short heading and a
+   heading that wraps to three lines both put it at the middle of the words. In the flow it would
+   make the row as tall as the square, which is what put it low against a one-line heading. */
+.fold__chev{position:absolute;right:0;top:50%;transform:translateY(-50%);display:block;width:1.45em;height:1.45em;border-radius:.5rem;background-color:color-mix(in srgb, var(--accent) 7%, transparent);transition:background-color .15s ease}
+.fold__chev::before{content:"";position:absolute;inset:0;margin:auto;width:.85em;height:.85em;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 9l7 7 7-7' fill='none' stroke='%23000000' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;transform:translateY(-.57px);transition:transform .18s ease}
+details.fold[open] .fold__chev::before{transform:rotate(180deg) translateY(-.57px)}
+details.fold>summary:hover .fold__chev{background-color:color-mix(in srgb, var(--accent) 13%, transparent)}
+details.fold>summary:active .fold__chev{background-color:color-mix(in srgb, var(--accent) 20%, transparent)}
+details.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.fold__label{display:block;font-family:var(--serif);font-weight:600;letter-spacing:-.015em;line-height:1.12;font-size:var(--step-3);max-width:24ch;color:var(--heading)}
+.fold>summary+*{margin-top:var(--gap-sub)}
+.fold>summary+p{margin-top:var(--gap-para)}
+.fold>summary+p.sources__note{margin-top:var(--gap-sub)}
+
 .sources{padding-block:var(--section-space)}
-.sources summary{cursor:pointer;font-family:var(--serif);font-size:var(--step-1);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
-.sources summary::-webkit-details-marker{display:none}
-.sources summary::after{content:"+";font-family:var(--sans);font-size:1.3rem;line-height:1;color:var(--accent)}
-.sources details[open] summary::after{content:"\2013"}
+.sources details:not(.fold)>summary{cursor:pointer;font-family:var(--serif);font-size:var(--step-1);list-style:none;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+.sources details:not(.fold)>summary::-webkit-details-marker{display:none}
+.sources details:not(.fold)>summary::marker{content:""}
+.sources details:not(.fold)>summary::after{content:"+";font-family:var(--sans);font-size:1.3rem;line-height:1;color:var(--accent)}
+.sources details:not(.fold)[open]>summary::after{content:"\2013"}
 .sources__note{margin-top:var(--gap-sub);font-size:var(--step--1);color:var(--muted)}
 .sources ol{margin:1.1rem 0 0;padding-left:1.2rem;color:var(--muted);font-size:var(--step--1)}
 .sources li{margin-bottom:.4rem}
